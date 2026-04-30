@@ -1,0 +1,28 @@
+<%- include("partials/header") %>
+
+<div class="tweet-container">
+
+    <h2>Dashboard</h2>
+
+
+    <div class="tweet-form">
+    <form action="/tweets" method="POST">
+        <input type="text" name="tweetContent" placeholder="Write something..." required>
+        <button type="submit">Post</button>
+    </form>
+    </div>
+
+
+    <% tweets.forEach(t => { %>
+    <div class="tweet-card">
+        <p><span class="tweet-user"><%= t.username %></span>: <%= t.tweetContent %></p>
+
+        <form action="/tweets/<%= t._id %>/delete" method="POST">
+        <button>Delete</button>
+        </form>
+    </div>
+    <% }) %>
+
+</div>
+
+<%- include("partials/footer") %>
